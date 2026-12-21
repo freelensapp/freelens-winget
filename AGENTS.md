@@ -33,7 +33,9 @@ upstream, and nothing here clones more of it than its top commit.
   - `claude-task.yaml` — Claude Code task started manually
     (`workflow_dispatch`), optionally opening a PR with the changes.
   - `trunk-check.yaml` / `trunk-upgrade.yaml` — Linting and auto-upgrades
-    via Trunk.
+    via Trunk. `trunk-upgrade.yaml` also runs `trunk check --all --fix`
+    after an upgrade, so the autofixes of the new linter versions go into
+    the same pull request.
   - `biome-migrate.yaml` — On a Renovate pull request that changes
     `.trunk/trunk.yaml` or `biome.jsonc`, runs `biome migrate` for the Biome
     version pinned in `.trunk/trunk.yaml` and commits the migrated
