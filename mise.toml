@@ -1,6 +1,6 @@
 [tools]
 yamlfmt = "0.21.0"
-yq = "4.54.3"
+yq = "4.55.1"
 
 [settings]
 lockfile = true
