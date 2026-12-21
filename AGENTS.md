@@ -60,7 +60,9 @@ upstream, and nothing here clones more of it than its top commit.
     `noDuplicateMapKeys`), and yamllint goes once Biome covers the rest.
   - `shellcheck` + `shfmt` — shell scripts (config: `.editorconfig`).
   - `actionlint` — GitHub Actions workflows, from the maintained fork
-    `kjanat/actionlint` (see `downloads` in `.trunk/trunk.yaml`).
+    `kjanat/actionlint` (see `downloads` in `.trunk/trunk.yaml`). Its
+    command is overridden with `-shellcheck=`, so it does not run shellcheck
+    on the `run:` scripts of the workflows.
   - `trufflehog`, `git-diff-check` — secrets, whitespace.
 
 ## Target Audience
@@ -148,6 +150,7 @@ The installer manifest covers 4 combinations:
 | arm64        | user    | —                 | `%LocalAppData%\Programs\Freelens` |
 
 Installer type is `nullsoft` (NSIS) with switches:
+
 - `--updated` for upgrades
 - `/allusers` for machine scope
 - `/currentuser` for user scope
@@ -261,6 +264,7 @@ branch bumping the version. After the merge, run `winget-update.yaml` by hand
 (or with a `/rerun` comment) to publish it.
 
 Key settings:
+
 - `semanticCommitsDisabled: true` — no conventional commit prefixes
 - The tools of `make.sh` (`yq`, `yamlfmt`) are in `mise.toml`, with checksums
   and URLs per platform in `mise.lock`. Renovate bumps them with its `mise`
@@ -303,6 +307,7 @@ ls manifests/f/Freelensapp/Freelens/1.10.0/
 ### Validating Generated Manifests
 
 Use the WinGet CLI on Windows to validate:
+
 ```powershell
 winget validate --manifest manifests/f/Freelensapp/Freelens/1.10.0/
 ```
